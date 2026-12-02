@@ -1,10 +1,10 @@
 # Tiny Tapeout project information
-project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+project: wokwi_id: 354858054593504257       # Set this to the ID of your Wokwi project (the number from the project's URL)
+  title:        "2 bit ALU"      # Project title
+  author:       "Mostafa"      # Your name
+  discord:      "Mostafa Ayman"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "four bit alu"      # One line description of what your project does
+  language:     "Wokwi" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
   # How many tiles your design occupies? A single tile is about 202x155 uM.
@@ -23,18 +23,18 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
+  ui[0]: "A0"
+  ui[1]: "A1"
+  ui[2]: "B1"
+  ui[3]: "B1"
+  ui[4]: "op0"
+  ui[5]: "op1"
   ui[6]: ""
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
+  uo[0]: "R0"
+  uo[1]: "R1"
   uo[2]: ""
   uo[3]: ""
   uo[4]: ""
