@@ -25,5 +25,5 @@ RUN umask 022 && \
     tar zxf - -C /usr/local --strip-components=1 && \
     chmod 755 /usr/local/bin
 
-# Install LibreLane (3.1.0.dev4 or newer is required for ihp-sg13cmos5l)
-RUN /ttsetup/venv/bin/pip install librelane==3.1.0.dev4
+# Install LibreLane (3.1.0.dev8 or newer is required for ihp-sg13cmos5l)
+RUN /ttsetup/venv/bin/pip install librelane==3.1.0.dev8
