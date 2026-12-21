@@ -1,20 +1,11 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+A 32-word programmable engine executes 16-bit instructions loaded most-significant bit first over PROG_DATA and PROG_CLK. LOAD_EN opens a programming session; START begins execution. The engine can control eight GPIO outputs and directions, sample GPIO inputs, and use a shared programmable timer.
 
 ## How to test
 
-Explain how to use your project
+From the project root, run `cd test && make`. The top-level test loads a short program that sets GPIO0 as an output, drives it high, and halts. Cocotb writes `results.xml` and an FST waveform for GTKWave.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Simulation needs no external hardware. A physical chip needs a host or adapter to drive PROG_DATA, PROG_CLK, LOAD_EN, START, and the GPIO pins.
