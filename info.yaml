@@ -1,17 +1,17 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
+  title:        "Cycle-Accurate Programmable Protocol Emulator ASIC (PPU)"
+  author:       "Jacksparrowoffice"
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
+  description:  "A reloadable 128-word, 16-bit cycle-accurate protocol processing unit for UART, SPI, I2C, and custom serial protocols"
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  clock_hz:     10000000
 
   # How many tiles your design occupies? A single tile is about 202x155 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4 or 8x4
+  tiles: "2x2"
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_protocol_emulator"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
@@ -23,9 +23,9 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
+  ui[0]: "prog_clk"
+  ui[1]: "prog_data"
+  ui[2]: "prog_en"
   ui[3]: ""
   ui[4]: ""
   ui[5]: ""
@@ -33,24 +33,24 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "ppu_running"
+  uo[1]: "timer_wait"
+  uo[2]: "edge_wait"
+  uo[3]: "loaded_valid"
+  uo[4]: "parity"
+  uo[5]: "zero"
+  uo[6]: "prog_busy"
+  uo[7]: "crc_valid"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[0]: "protocol_io_0"
+  uio[1]: "protocol_io_1"
+  uio[2]: "protocol_io_2"
+  uio[3]: "protocol_io_3"
+  uio[4]: "protocol_io_4"
+  uio[5]: "protocol_io_5"
+  uio[6]: "protocol_io_6"
+  uio[7]: "protocol_io_7"
 
 # Do not change!
 yaml_version: 6

@@ -1,42 +1,64 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg)
 
-# Tiny Tapeout Verilog Project Template
+# Cycle-Accurate Programmable Protocol Emulator ASIC
 
-- [Read the documentation for project](docs/info.md)
+This Tiny Tapeout IHP project implements a reloadable 16-bit Protocol
+Processing Unit (PPU) for post-fabrication protocol emulation. It has
+128 words of instruction memory, an exact-cycle 16-bit delay timer, atomic
+8-pin direction/drive/sample operations, a 16-bit shift register, conditional
+branches, edge waits, parity, and CRC-8 support.
 
-## What is Tiny Tapeout?
+The PPU can emit UART, SPI, I2C, Manchester, 1-Wire, or application-specific
+waveforms without redesigning the ASIC: a host loads a new firmware image
+through `prog_clk`, `prog_data`, and `prog_en`, and a falling edge on
+`prog_en` starts execution.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+## Architecture
 
-To learn more and get started, visit https://tinytapeout.com.
+- 16-bit fetch/decode with 128x16 instruction memory
+- 16-bit PC and 16-bit countdown timer
+- 16-bit shift register for serialization and byte assembly
+- Masked 8-pin input sampling and atomic output updates
+- Independent 8-pin output-enable configuration
+- Rising/falling/change-edge detector
+- CRC-8 polynomial `0x07` and parity/zero flags
+- Deterministic reset state for RTL and gate-level simulation
 
-## Set up your Verilog project
+See [docs/info.md](docs/info.md) for the pin map and instruction set.
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+## Firmware
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+The assembler and examples are in `tools/` and `examples/`:
 
-## Enable GitHub actions to build the results page
+- `examples/uart_tx.ppu`
+- `examples/spi_master.ppu`
+- `examples/i2c_master.ppu`
+- `examples/manchester_custom.ppu`
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+```sh
+python3 tools/assembler.py examples/uart_tx.ppu --hex
+```
 
-## Resources
+The assembler supports labels, numeric constants, `.word`, `.org`, and the
+complete PPU instruction set.
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+## Verification
 
-## What next?
+The Cocotb + Verilator/RTL suite loads each example dynamically and verifies
+pin directions, outputs, timings, and protocol waveforms. The same interface
+is used for gate-level simulation.
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+```sh
+cd test
+make clean
+make
+python3 -m cocotb_tools.check_results results.xml
+```
+
+## AI-assisted design
+
+The architecture, assembler, firmware examples, RTL, testbench, and
+documentation were developed with AI-assisted engineering. Human-reviewed
+requirements drove a clean 16-bit instruction format and two-sided
+verification: software assembly establishes encoded programs, while Cocotb
+checks cycle-by-cycle hardware behavior in RTL and gate-level simulation.
